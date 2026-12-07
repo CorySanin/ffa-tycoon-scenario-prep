@@ -147,6 +147,7 @@ namespace OpenRCT2
         DefineSubCommand("sprite",          Sprite::kSpriteCommands   ),
         DefineSubCommand("simulate",        kSimulateCommands         ),
         DefineSubCommand("parkinfo",        kParkInfoCommands         ),
+        DefineSubCommand("track",           Track::kTrackCommands     ),
         kCommandTableEnd
     };
 
@@ -447,8 +448,7 @@ namespace OpenRCT2
 
     static void PrintVersion()
     {
-        u8string versionInfo = gVersionInfoFull;
-        Console::WriteLine(versionInfo.c_str());
+        Console::WriteLine(gVersionInfoFull);
         Console::WriteFormat("%s (%s)", OPENRCT2_PLATFORM, OPENRCT2_ARCHITECTURE);
         Console::WriteLine();
         Console::WriteFormat("Network version: %s", Network::GetVersion().c_str());
@@ -480,8 +480,7 @@ namespace OpenRCT2
         struct tm* tmInfo;
 
         // Print name and version information
-        u8string versionInfo = gVersionInfoFull;
-        Console::WriteLine(versionInfo.c_str());
+        Console::WriteLine(gVersionInfoFull);
         Console::WriteFormat("%s (%s)", OPENRCT2_PLATFORM, OPENRCT2_ARCHITECTURE);
         Console::WriteLine();
         Console::WriteLine();
